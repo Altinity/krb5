@@ -33,7 +33,8 @@
 #include <openssl/core_names.h>
 #else
 #include <openssl/aes.h>
-#include <openssl/modes.h>
+// NOTE(vnemkov): this header is missing from AWS-LC, see also corresponding changes below
+// #include <openssl/modes.h>
 #endif
 
 /* proto's */
@@ -49,6 +50,15 @@ cts_encr(krb5_key key, const krb5_data *ivec, krb5_crypto_iov *data,
 static krb5_error_code
 cts_decr(krb5_key key, const krb5_data *ivec, krb5_crypto_iov *data,
          size_t num_data, size_t dlen);
+
+typedef void (*block128_f) (const unsigned char in[16],
+                            unsigned char out[16], const AES_KEY *key);
+
+// NOTE(vnemkov): Those functions are not in the 'public' AWS-LC headers, but symbols are available, extracting forward declarations for simplicity.
+void CRYPTO_cbc128_decrypt(const unsigned char *in, unsigned char *out,
+                           size_t len, const void *key,
+                           unsigned char ivec[16], block128_f block);
+
 
 #define BLOCK_SIZE 16
 #define NUM_BITS 8
@@ -186,8 +196,6 @@ cbc_decr(krb5_key key, const krb5_data *ivec, krb5_crypto_iov *data,
  * OF THE POSSIBILITY OF SUCH DAMAGE.
  * ==================================================================== */
 
-typedef void (*block128_f)(const uint8_t in[16], uint8_t out[16],
-                           const AES_KEY *key);
 
 typedef void (*cbc128_f)(const uint8_t *in, uint8_t *out, size_t len,
                          const AES_KEY *key, uint8_t ivec[16], int enc);

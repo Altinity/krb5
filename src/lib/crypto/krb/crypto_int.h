@@ -62,11 +62,12 @@
 #endif
 
 #define K5_OPENSSL_AES
-#define K5_OPENSSL_CAMELLIA
-#define K5_OPENSSL_DES
+// NOTE(vnemkov): both Camellia and DES are not mentioned anywhere as FIPS 140-3 approved ciphers.
+// #define K5_OPENSSL_CAMELLIA
+// #define K5_OPENSSL_DES
 #define K5_OPENSSL_HMAC
 #define K5_OPENSSL_MD5
-#define K5_OPENSSL_PBKDF2
+// #define K5_OPENSSL_PBKDF2
 #define K5_OPENSSL_SHA1
 #define K5_OPENSSL_SHA2
 
